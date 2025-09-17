@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Ropa - Ofertas</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="./index.js"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body id="inicio" class="bg-gray-50">
+
+  <header class="fixed top-0 left-0 w-full z-20 bg-white/80 shadow">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-blue-600">Tienda Moda</h1>
+
+      <!-- Botón Hamburguesa (solo móvil) -->
+      <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <!-- Menú -->
+      <nav id="navMenu" class="hidden md:flex space-x-6">
+        <a href="#inicio" class="text-gray-700 hover:text-blue-600">Inicio</a>
+        <a href="#ofertas-section" class="text-gray-700 hover:text-blue-600">Ofertas</a>
+        <a href="#destacadas" class="text-gray-700 hover:text-blue-600">Destacadas</a>
+        <a href="#whatsapp" class="text-gray-700 hover:text-blue-600">Contacto</a>
+      </nav>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu"
+      class="hidden md:hidden bg-white/80 w-full absolute top-full left-0 shadow-md flex flex-col items-right p-4 space-y-3">
+      <a href="#inicio" class="text-gray-700 hover:text-blue-600">Inicio</a>
+      <a href="#ofertas-section" class="text-gray-700 hover:text-blue-600">Ofertas</a>
+      <a href="#destacadas" class="text-gray-700 hover:text-blue-600">Destacadas</a>
+      <a href="#whatsapp" class="text-gray-700 hover:text-blue-600">Contacto</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative h-screen flex items-center justify-center text-center text-white">
+    <!-- Imagen con gradiente -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-black/70"></div>
+      <img src="https://tipsparatuviaje.com/wp-content/uploads/2018/10/forever-21.jpg"
+        class="w-full h-full object-cover" alt="Hero Tienda">
+    </div>
+
+    <!-- Contenido -->
+    <div class="relative z-10 px-4">
+      <h2 class="text-4xl md:text-5xl text-blue-500 font-bold mb-4">Ofertas de Temporada</h2>
+      <p class="max-w-2xl mx-auto mb-6 text-lg">
+        Aprovecha descuentos exclusivos en nuestra colección de verano.
+        Encuentra camisas, pantalones, chaquetas y más con hasta un 50% OFF.
+      </p>
+      <button id="openModal" class="px-8 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+        Ver Ofertas del Día
+      </button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE OFERTAS -->
+  <section id="ofertas-section" class="max-w-6xl mx-auto px-6 py-16">
+    <h3 id="titulo-ofertas" class="text-3xl font-bold text-center mb-10 text-red-600">
+      Ofertas del Día
+    </h3>
+
+    <div id="contenedor-ofertas" class="grid md:gap-8 px-6">
+      <!-- Aquí se renderizan ofertas dinámicamente -->
+    </div>
+  </section>
+
+  <!-- Grid de productos -->
+  <section id="destacadas" class="max-w-7xl mx-auto px-6 py-8">
+    <h3 class="text-2xl font-bold text-gray-800 mb-8">Ofertas destacadas</h3>
+    <h4 class="text-xl font-semibold text-gray-700 mb-8">Atuendo Torzo</h4>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+      <!-- Producto 1 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://i.pinimg.com/originals/84/f2/21/84f22146113ab82ee6dcc92032e096ec.jpg" alt="Camisa"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Camisa Estampada</h4>
+        <p class="text-gray-500 line-through">Antes: $14.000</p>
+        <p class="text-red-600 font-bold">Hoy: $8.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://i.pinimg.com/originals/c3/7a/1b/c37a1b257bd3ab9a18ed2afa9c766c4d.jpg" alt="Chaqueta"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Chaqueta Casual</h4>
+        <p class="text-gray-500 line-through">Antes: $20.000</p>
+        <p class="text-red-600 font-bold">Hoy: $11.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://cdn.gets.no/article-images/65419/6070/main_450.png" alt="Jeans"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Campera mujer</h4>
+        <p class="text-gray-500 line-through">Antes: $18.000</p>
+        <p class="text-red-600 font-bold">Hoy: $9.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://img.freepik.com/fotos-premium/vestido-blanco-puesto-maniqui_893012-87189.jpg" alt="Vestido"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Vestido Verano</h4>
+        <p class="text-gray-500 line-through">Antes: $22.000</p>
+        <p class="text-red-600 font-bold">Hoy: $12.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pantalones -->
+  <section class="max-w-7xl mx-auto px-6 py-12">
+    <h4 class="text-xl font-semibold text-gray-700 mb-8">Pantalones</h4>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+      <!-- Producto 1 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400" alt="Camisa"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Jeans Estampado</h4>
+        <p class="text-gray-500 line-through">Antes: $14.000</p>
+        <p class="text-red-600 font-bold">Hoy: $8.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img
+          src="https://i5.walmartimages.com/asr/a4f917e1-6b14-4222-866f-a4da2865432c.4d22e392556727e9dde71f6333823371.jpeg"
+          alt="Jeans" class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Jeans Slim Fit</h4>
+        <p class="text-gray-500 line-through">Antes: $18.000</p>
+        <p class="text-red-600 font-bold">Hoy: $9.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+
+      <!-- Producto 3 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://i.pinimg.com/736x/42/62/4a/42624a28f6f78b037a1c52056cbad51f.jpg" alt="Chaqueta"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Jeans Slim Fit mujer</h4>
+        <p class="text-gray-500 line-through">Antes: $20.000</p>
+        <p class="text-red-600 font-bold">Hoy: $11.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="bg-white shadow rounded-xl p-4 hover:scale-105 transition">
+        <img src="https://api.equinavia.com/Data/Media/d7e8b4c0-93dc-4cc9-a0cf-0a5548b8433e36907_ZN-70be109790e98c25c0bd633b2c414df367eac80a.jpg" alt="Vestido"
+          class="rounded-lg h-60 w-full object-cover">
+        <h4 class="mt-4 text-lg font-semibold">Vestido Verano</h4>
+        <p class="text-gray-500 line-through">Antes: $22.000</p>
+        <p class="text-red-600 font-bold">Hoy: $12.990</p>
+        <button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Ver más</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMULARIO WHATSAPP -->
+  <section id="whatsapp" class="bg-blue-50 py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h3 class="text-2xl font-bold mb-6">Escríbeme por WhatsApp</h3>
+      <p class="text-gray-600 mb-8">
+        Completa el formulario y te responderé lo antes posible 👗
+      </p>
+      <form id="whatsappForm" class="space-y-6">
+        <input type="text" id="nombre" placeholder="Tu nombre"
+          class="w-full p-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
+
+        <input type="text" id="promocion" placeholder="Nombre o promoción de vinos"
+          class="w-full p-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
+
+        <textarea id="mensaje" placeholder="Escribe tu mensaje..."
+          class="w-full p-4 rounded-xl border focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows="4"
+          required></textarea>
+
+        <button type="submit"
+          class="bg-blue-600 text-white px-6 py-3 rounded-xl shadow hover:bg-brand-700 transition w-full">
+          Enviar a WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-neutral-900 text-neutral-100 mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 grid place-content-center text-white font-bold">TR
+          </div>
+          <span class="font-semibold tracking-wide">Tienda ropa</span>
+        </div>
+        <p class="mt-3 text-sm text-neutral-300">Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+          Praesentium dolores velit possimus accusamus, nisi dicta voluptatum sed beatae ipsam veniam?
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Secciones</h4>
+        <ul class="space-y-1 text-sm text-neutral-300">
+          <li><a class="hover:underline" href="#ofertas">Ofertas</a></li>
+          <li><a class="hover:underline" href="#flash">Ofertas Flash</a></li>
+          <li><a class="hover:underline" href="#packs">Packs Ahorro</a></li>
+          <li><a class="hover:underline" href="#ultimas">Últimas unidades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Ayuda</h4>
+        <ul class="space-y-1 text-sm text-neutral-300">
+          <li>Medios de pago</li>
+          <li>Devoluciones</li>
+          <li class="font-semibold py-2">Contactos:</li>
+          <li>Facebook</li>
+          <li>Instagram</li>
+          <li>X</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Suscribite</h4>
+        <p class="text-sm text-neutral-300">Promos exclusivas y novedades</p>
+        <form class="mt-3 flex gap-2">
+          <input type="email" placeholder="tu@email.com"
+            class="flex-1 px-3 py-2 rounded-xl bg-neutral-800 border border-neutral-700 focus:outline-none" />
+          <button class="px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-brand-700">Enviar</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-neutral-800">
+      <div
+        class="max-w-7xl mx-auto px-4 py-4 text-xs text-neutral-400 flex flex-wrap items-center gap-2 justify-between">
+        <p>&copy; 2025 Tienda Moda. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="ofertasModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-lg w-11/12 md:w-2/3 lg:w-1/2 relative overflow-hidden">
+
+      <!-- Botón cerrar -->
+      <button id="closeModal"
+        class="absolute top-3 right-3 text-gray-600 hover:text-gray-900 text-2xl font-bold z-20">&times;</button>
+
+      <!-- Slider -->
+      <div class="relative w-full overflow-hidden">
+        <div id="slider" class="flex transition-transform duration-500">
+
+          <!-- Oferta 1 -->
+          <div class="min-w-full flex flex-col items-center justify-center p-6">
+            <img src="https://www.pngall.com/wp-content/uploads/15/Camisa-Negra-PNG-Clipart.png" alt="Oferta 1"
+              class="rounded-xl shadow-lg w-72 h-72 object-cover">
+            <h2 class="text-xl font-semibold mt-4">Camisa negra</h2>
+            <p class="text-gray-600 line-through">Antes: $12.000</p>
+            <p class="text-red-600 font-bold text-lg">Hoy: $7.990</p>
+          </div>
+
+          <!-- Oferta 2 -->
+          <div class="min-w-full flex flex-col items-center justify-center p-6">
+            <img src="https://s3-eu-west-1.amazonaws.com/iouproyect/photos/items/a1I20000000cYb9EAEphoto.jpg" alt="Oferta 2"
+              class="rounded-xl shadow-lg w-72 h-72 object-cover">
+            <h2 class="text-xl font-semibold mt-4">Pantalón Jeans</h2>
+            <p class="text-gray-600 line-through">Antes: $15.000</p>
+            <p class="text-red-600 font-bold text-lg">Hoy: $9.990</p>
+          </div>
+
+          <!-- Oferta 3 -->
+          <div class="min-w-full flex flex-col items-center justify-center p-6">
+            <img src="https://sprintsportwear.com/wp-content/uploads/2022/10/modelo-3-f-01-scaled.jpg" alt="Oferta 3"
+              class="rounded-xl shadow-lg w-72 h-72 object-cover">
+            <h2 class="text-xl font-semibold mt-4">Chaqueta Deportiva</h2>
+            <p class="text-gray-600 line-through">Antes: $25.000</p>
+            <p class="text-red-600 font-bold text-lg">Hoy: $14.990</p>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="absolute inset-0 flex items-center justify-between px-4">
+          <button id="prev" class="bg-gray-800 bg-opacity-50 text-white rounded-full p-3 hover:bg-opacity-80">❮</button>
+          <button id="next" class="bg-gray-800 bg-opacity-50 text-white rounded-full p-3 hover:bg-opacity-80">❯</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal oculto -->
+  <div id="modalDos" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+    <div class="relative">
+      <img id="modal-img" src="" alt="Imagen ampliada" class="max-h-[80vh] rounded shadow-lg">
+      <button id="closeModalDos" class="absolute top-2 right-2 bg-white rounded-full px-3 py-1 text-black">X</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal-ofertas" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-lg max-w-md w-full p-6 relative">
+      <button id="cerrarModalOfertas" class="absolute top-3 right-3 text-gray-500 hover:text-red-600 text-xl">
+        &times;
+      </button>
+      <!-- CONTENIDO DEL MODAL -->
+      <h2 class="text-2xl font-bold text-center text-red-600 mb-4">🔥 Ofertas del Día 🔥</h2>
+      <ul id="lista-ofertas" class="space-y-3 text-gray-700">
+        <!-- Aquí se renderizan ofertas dinámicamente -->
+      </ul>
+      <div class="text-center mt-6">
+        <a href="https://wa.me/5491160567581?text=%C2%A1Hola!%20Vi%20las%20ofertas%20y%20quiero%20consultar."
+          target="_blank" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
